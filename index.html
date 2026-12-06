@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>“MyElement” studio — салон краси та здоров'я у Львові</title>
+  <meta name="description" content="Салон краси та здоров'я “MyElement” studio у Львові: догляд за обличчям, масаж, брови та волосся. вул. Дарії Гусяк, 9.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__in">
+      <a href="#top" class="logo">MyElement <span>studio</span></a>
+      <nav class="nav" id="nav" aria-label="Головна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#about">Про студію</a>
+        <a href="#benefits">Переваги</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <a href="#booking" class="btn btn--sm">Записатися</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__in">
+        <div class="hero__text">
+          <h1>Краса й відновлення — у вашому ритмі</h1>
+          <p>Індивідуальний підхід до догляду за обличчям, тілом і волоссям у самому центрі Львова. Без поспіху, з турботою про кожну деталь.</p>
+          <div class="hero__btns">
+            <a href="#booking" class="btn">Онлайн-запис</a>
+            <a href="viber://chat?number=%2B380973248575" class="btn btn--ghost">Написати у Viber</a>
+          </div>
+          <p class="hero__note">Пн–Сб з 09:00 · вул. Дарії Гусяк, 9</p>
+        </div>
+        <figure class="hero__img">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80" alt="Спокійна атмосфера wellness-простору: камені, рушники та свічка" loading="eager">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container narrow">
+        <h2>Про студію</h2>
+        <p class="lead">“MyElement” studio — це тихе місце, де можна зупинитися, видихнути й дозволити собі турботу. Ми поєднуємо естетичні та оздоровчі процедури, щоб ви виглядали свіжо і почувалися добре.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="benefits">
+      <div class="container">
+        <h2>Чому обирають нас</h2>
+        <div class="cards">
+          <article class="card"><h3>Стерильність</h3><p>Інструменти проходять багатоступеневу обробку, а одноразові матеріали відкриваємо при вас.</p></article>
+          <article class="card"><h3>Сертифікована косметика</h3><p>Працюємо лише з перевіреними професійними брендами, які мають відповідні сертифікати.</p></article>
+          <article class="card"><h3>Спокій і персональний підбір</h3><p>Ніякого поспіху: уважно слухаємо запит і підбираємо догляд саме під вашу шкіру та самопочуття.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2>Послуги та орієнтовні ціни</h2>
+        <p class="muted">Ціни орієнтовні та наведені для демонстрації. Точну вартість уточнюйте під час запису.</p>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <ul class="list" id="serviceList"></ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="booking">
+      <div class="container narrow">
+        <h2>Онлайн-запис</h2>
+        <p class="muted">Залиште заявку — ми зателефонуємо, щоб підтвердити час.</p>
+        <form class="form" id="bookingForm" novalidate>
+          <div class="field">
+            <label for="name">Ім'я</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" placeholder="Як до вас звертатися?">
+            <small class="err" data-for="name"></small>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+38 (0__) ___-__-__">
+            <small class="err" data-for="phone"></small>
+          </div>
+          <div class="field">
+            <label for="service">Послуга</label>
+            <select id="service" name="service"></select>
+            <small class="err" data-for="service"></small>
+          </div>
+          <div class="field">
+            <label for="datetime">Бажаний день і час</label>
+            <input id="datetime" name="datetime" type="datetime-local">
+            <small class="err" data-for="datetime"></small>
+          </div>
+          <button type="submit" class="btn btn--full">Записатися</button>
+        </form>
+        <div class="success" id="success" hidden role="status" tabindex="-1">
+          <h3>Дякуємо, заявку прийнято!</h3>
+          <p id="successText"></p>
+          <button type="button" class="btn btn--ghost" id="again">Створити ще один запис</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__in">
+      <div>
+        <h2>Контакти</h2>
+        <address>
+          <p><strong>Адреса</strong><br>вул. Дарії Гусяк, 9, Львів</p>
+          <p><strong>Графік роботи</strong><br>Пн–Сб з 09:00, неділя — вихідний</p>
+          <p><strong>Телефон / Viber</strong><br><a href="tel:+380973248575">+38 (097) 324-85-75</a></p>
+        </address>
+        <div class="hero__btns">
+          <a href="viber://chat?number=%2B380973248575" class="btn">Написати у Viber</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%D0%B2%D1%83%D0%BB.+%D0%94%D0%B0%D1%80%D1%96%D1%97+%D0%93%D1%83%D1%81%D1%8F%D0%BA+9+%D0%9B%D1%8C%D0%B2%D1%96%D0%B2" class="btn btn--ghost" target="_blank" rel="noopener">Прокласти маршрут</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© <span id="year">2026</span> “MyElement” studio. Усі права захищено.</p>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
